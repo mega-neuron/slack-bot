@@ -1,0 +1,15 @@
+# Copy to reps.yaml and fill in. Run `salesbot sync-reps` after every change.
+# google_email: the account that hosts the rep's Meet calls.
+# slack_email: only needed if different from google_email (used to find their Slack user).
+# role: rep | manager. Managers don't appear in the report unless takes_calls: true.
+reps:
+  - name: John Smith
+    google_email: john@yourcompany.com
+    role: rep
+  - name: Sarah Lee
+    google_email: sarah@yourcompany.com
+    slack_email: sarah.lee@yourcompany.com
+    role: rep
+  - name: Alex Manager
+    google_email: alex@yourcompany.com
+    role: manager

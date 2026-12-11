@@ -1,0 +1,39 @@
+[project]
+name = "sales-call-bot"
+version = "0.1.0"
+description = "AI sales-call analyst: ingests Google Meet calls, analyzes them with Claude, reports to Slack."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.70",
+    "google-api-python-client>=2.150",
+    "google-auth>=2.35",
+    "slack_sdk>=3.33",
+    "slack_bolt>=1.21",
+    "pyairtable>=2.3",
+    "sqlalchemy>=2.0.35",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.14",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.27",
+    "apscheduler>=3.10,<4",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "tzdata>=2024.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+salesbot = "app.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
