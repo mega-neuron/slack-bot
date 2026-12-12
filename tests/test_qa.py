@@ -274,3 +274,22 @@ def test_answer_blocks_list_sources_with_links(data):
     sources = blocks[-1]["elements"][0]["text"]
     assert sources.startswith("*Sources*")
     assert f"#{calls[0].id} · Dec 07, 2026 · John Smith → Ann (Alpha) · Closed · <https://drive.google.com" in sources
+
+
+def test_repeated_slack_delivery_is_answered_once():
+    from app.slack import bot
+
+    class FakeClient:
+        def __init__(self):
+            self.posts = []
+
+        def chat_postMessage(self, **kwargs):
+            self.posts.append(kwargs)
+            return {"ts": "1.0"}
+
+    client = FakeClient()
+    event = {"channel": "D1", "ts": "1765550000.000100", "text": "help", "user": "U1"}
+    bot.respond(client, event)
+    bot.respond(client, dict(event))  # Slack redelivers the same message
+    bot.respond(client, {**event, "ts": "1765550000.000200"})  # a new message
+    assert len(client.posts) == 2

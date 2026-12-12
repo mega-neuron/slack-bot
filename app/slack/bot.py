@@ -2,6 +2,8 @@
 
 import logging
 import re
+import threading
+from collections import OrderedDict
 
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
@@ -17,9 +19,29 @@ from app.slack.blocks import HELP_TEXT, answer_blocks, link_payment_modal
 
 log = logging.getLogger(__name__)
 
+# Slack can deliver the same message more than once (retries after a slow or dropped connection).
+_SEEN_MAX = 1000
+_seen: OrderedDict[tuple[str, str], None] = OrderedDict()
+_seen_lock = threading.Lock()
+
+
+def first_delivery(event: dict) -> bool:
+    """True the first time a message is seen; False for redeliveries of the same channel + ts."""
+    key = (event.get("channel", ""), event.get("ts", ""))
+    with _seen_lock:
+        if key in _seen:
+            return False
+        _seen[key] = None
+        if len(_seen) > _SEEN_MAX:
+            _seen.popitem(last=False)
+    return True
+
 
 def respond(client: WebClient, event: dict) -> None:
     """Answer one Slack message in its thread, replacing a placeholder while Claude works."""
+    if not first_delivery(event):
+        log.info("Ignoring repeated delivery of message %s", event.get("ts"))
+        return
     channel = event["channel"]
     thread_ts = event.get("thread_ts") or event["ts"]
     question = strip_mentions(event.get("text", ""))
