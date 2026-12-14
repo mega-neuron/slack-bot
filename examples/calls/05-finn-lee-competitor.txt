@@ -1,0 +1,12 @@
+title: Discovery call - Lee Ventures
+date: 2026-12-13 15:00
+duration: 18
+rep: Jaynher De Zapanta
+prospect: Finn Lee <finn.lee@outlook.com>
+---
+[00:00] Jaynher: Hi Finn, you mentioned you're comparing a couple of tools?
+[00:06] Finn Lee: Yes. Honestly, your product looks a bit nicer, but Competitor X is half the price.
+[00:22] Jaynher: We include support and onboarding, which they charge extra for.
+[00:35] Finn Lee: I know, but for us price is the deciding factor. Half the price is hard to argue with.
+[00:50] Jaynher: Could a first-year discount change your mind?
+[01:00] Finn Lee: Not enough to close that gap. We're going with Competitor X. Thanks anyway.

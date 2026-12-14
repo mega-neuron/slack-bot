@@ -1,0 +1,16 @@
+title: Discovery call - Brightside Dental
+date: 2026-12-12 10:00
+duration: 22
+rep: Jaynher De Zapanta
+prospect: Ann Park <ann.park@gmail.com>
+---
+[00:00] Jaynher: Hi Ann, thanks for making the time. Last week you mentioned your front desk spends hours on appointment reminders.
+[00:14] Ann Park: Yes, it's a mess. Two receptionists spend most of the morning calling patients, and we still get about fifteen no-shows a week.
+[00:38] Jaynher: Let me show you the reminder flow. Patients get a text two days before and again the morning of the appointment, and they can confirm or reschedule with one tap.
+[01:30] Ann Park: Oh, and the reschedule goes straight into our calendar?
+[01:36] Jaynher: Straight into the calendar, and the freed slot is offered to the waitlist automatically.
+[02:10] Ann Park: That's exactly what we need. What does it cost for one clinic with three dentists?
+[02:18] Jaynher: For one clinic it's 200 dollars a month, or 2,400 a year if you pay annually, and setup is included.
+[02:40] Ann Park: That's fine, it's less than what the no-shows cost us. Great, I'll pay today. Can you send me the payment link?
+[02:52] Jaynher: Sending it now. I'll also book your onboarding call for Monday morning.
+[03:30] Ann Park: Done, I just paid with my card. See you Monday.

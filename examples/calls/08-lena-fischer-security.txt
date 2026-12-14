@@ -1,0 +1,13 @@
+title: Discovery call - Fischer Legal
+date: 2026-12-14 13:00
+duration: 25
+rep: Jaynher De Zapanta
+prospect: Lena Fischer <lena@fischerlegal.com>
+---
+[00:00] Jaynher: Hi Lena, thanks for joining. You wanted to see how the client portal works?
+[00:08] Lena Fischer: Yes, but before anything else: where exactly is our client data stored, and who can see it?
+[00:20] Jaynher: Data is stored in Singapore, encrypted, and only your own staff accounts can open client files.
+[00:45] Lena Fischer: Do you have a security certification? Our clients ask for it.
+[00:52] Jaynher: We're working on it and expect it next year. I can send our security overview today.
+[01:10] Lena Fischer: Please do. I can't decide anything until our IT partner has reviewed it.
+[01:20] Jaynher: Understood. I'll send it this afternoon and follow up on Friday.

@@ -1,0 +1,16 @@
+title: Demo - Stone Logistics
+date: 2026-12-12 14:00
+duration: 30
+rep: Jaynher De Zapanta
+prospect: Bob Stone <bob@stonelogistics.com>
+---
+[00:00] Jaynher: Hi Bob, good to see you again. You said you need better delivery reporting and a HubSpot integration.
+[00:12] Bob Stone: Right. The HubSpot integration is a must for us, our whole sales pipeline lives there.
+[00:30] Jaynher: We have a native HubSpot integration. It syncs contacts, deals and delivery status every five minutes.
+[01:45] Bob Stone: Good, that covers it. And the reports, can my dispatchers filter by driver?
+[01:52] Jaynher: Yes, by driver, route and customer. Here's the dashboard.
+[03:10] Bob Stone: Nice. So what's the price for a team of twenty?
+[03:16] Jaynher: For twenty users it's 9,000 dollars a year.
+[03:25] Bob Stone: That's way over our budget. We were thinking 3,000 at most.
+[03:40] Jaynher: I could offer a starter package for ten users at 4,500.
+[03:55] Bob Stone: Honestly even that won't fly with us this year. We'll pass for now, thanks for your time.

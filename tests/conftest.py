@@ -9,8 +9,11 @@ from sqlalchemy.orm import Session
 os.environ.setdefault("COMPANY_DOMAINS", "acme.com")
 os.environ.setdefault("TIMEZONE", "America/New_York")
 
-from app.config import get_settings  # noqa: E402
+from app.config import Settings, get_settings  # noqa: E402
 from app.db.models import Base  # noqa: E402
+
+# Tests must not read the developer's .env (real Slack/Airtable/Claude credentials change behaviour).
+Settings.model_config["env_file"] = None
 
 
 @compiles(JSONB, "sqlite")

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Insights Bot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column with a numbered rail; each stage pairs an explanation with a worked example from the demo calls. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #15201f;
+  --muted: #5b6866;
+  --line: #d9e0de;
+  --accent: #0e6b63;
+  --accent-soft: #e2efed;
+  --paid: #1f7a3d;
+  --paid-soft: #e3f2e7;
+  --review: #9a5b00;
+  --review-soft: #fbeed8;
+  --lost: #a3352b;
+  --lost-soft: #f7e3e0;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101615; --surface: #172120; --ink: #e6eeec; --muted: #9aaaa7; --line: #2a3735;
+    --accent: #5cc4b8; --accent-soft: #1b3330; --paid: #6fd08f; --paid-soft: #183323;
+    --review: #f0b45c; --review-soft: #3a2a12; --lost: #f08a7f; --lost-soft: #3b1d1a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101615; --surface: #172120; --ink: #e6eeec; --muted: #9aaaa7; --line: #2a3735;
+  --accent: #5cc4b8; --accent-soft: #1b3330; --paid: #6fd08f; --paid-soft: #183323;
+  --review: #f0b45c; --review-soft: #3a2a12; --lost: #f08a7f; --lost-soft: #3b1d1a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 0.85em; }
+
+header.intro { display: grid; gap: 16px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+header.intro .lede { font-size: 1.2rem; color: var(--muted); }
+.flowline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.flowline span { font: 500 0.82rem/1 var(--mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.flowline i { color: var(--muted); font-style: normal; }
+
+.schedule { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+.schedule div { display: grid; gap: 2px; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--surface); }
+.schedule b { font-family: var(--display); font-size: 1.05rem; }
+.schedule small { color: var(--muted); font-size: 0.9rem; }
+
+.stages { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; }
+.stage { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; position: relative; padding-bottom: 44px; }
+.stage::before { content: ""; position: absolute; left: 27px; top: 52px; bottom: 0; width: 2px; background: var(--line); }
+.stage:last-child::before { display: none; }
+.num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 1.25rem/1 var(--display); background: var(--accent); color: var(--bg); }
+.stage-body { display: grid; gap: 14px; min-width: 0; padding-top: 6px; }
+.when { font: 500 0.78rem/1.3 var(--mono); color: var(--muted); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+ul.points { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+
+.example { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.example .tag { font: 500 0.7rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+.avatar { width: 36px; height: 36px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font: 700 0.85rem/1 var(--display); }
+.msg .who { font-weight: 600; }
+.msg .who small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.quote { border-left: 3px solid var(--line); padding-left: 10px; color: var(--muted); font-style: italic; }
+.sources { border-top: 1px solid var(--line); padding-top: 8px; font: 400 0.8rem/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+
+.chip { display: inline-block; font: 600 0.78rem/1 var(--body); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.chip.paid { background: var(--paid-soft); color: var(--paid); }
+.chip.review { background: var(--review-soft); color: var(--review); }
+.chip.lost { background: var(--lost-soft); color: var(--lost); }
+.chip.neutral { background: var(--accent-soft); color: var(--accent); }
+.chip.skip { background: var(--line); color: var(--muted); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: 600 0.85rem/1 var(--body); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line); }
+.btn.primary { background: var(--paid); color: var(--surface); border-color: var(--paid); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.num-cell, th.num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 600; border-top: 1px solid var(--line); }
+
+.fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 0.95rem; }
+.fields dt { color: var(--muted); font: 500 0.78rem/1.6 var(--mono); }
+.fields dd { margin: 0; }
+
+section.block { margin-top: 24px; padding-top: 36px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.cols > div { display: grid; gap: 6px; align-content: start; }
+.note { font-size: 0.92rem; color: var(--muted); }
+footer { margin-top: 40px; font-size: 0.9rem; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body style="margin:0">
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">How it works</span>
+    <h1>Sales Insights Bot</h1>
+    <p class="lede">Every sales call is collected, analyzed by AI and checked against real payments. Your team sees the results in Slack: a card for every call, answers to any question, and a weekly scorecard per rep.</p>
+    <div class="flowline" aria-label="Process overview">
+      <span>Google Meet call</span><i>→</i><span>AI analysis</span><i>→</i><span>Slack call card</span><i>→</i><span>Airtable payment check</span><i>→</i><span>Questions in Slack</span><i>→</i><span>Saturday report</span>
+    </div>
+  </header>
+
+  <div class="schedule" aria-label="Schedule">
+    <div><b>Every 15 minutes</b><small>New calls are collected and analyzed</small></div>
+    <div><b>Every hour</b><small>Payments are synced from Airtable</small></div>
+    <div><b>Saturday 09:00</b><small>Weekly report is posted to Slack</small></div>
+    <div><b>Any time</b><small>Anyone can ask the bot a question</small></div>
+  </div>
+
+  <ol class="stages">
+    <li class="stage">
+      <div class="num" aria-hidden="true">1</div>
+      <div class="stage-body">
+        <span class="when">Automatic · every 15 minutes</span>
+        <h2>A sales call ends, and the bot collects it</h2>
+        <div class="pair">
+          <ul class="points">
+            <li>Reps hold calls in Google Meet as usual, with recording and transcription on.</li>
+            <li>The bot reads each rep's finished meetings, the transcript, the recording link and the calendar invite (who attended, their emails).</li>
+            <li>Internal meetings are skipped automatically: a call needs at least one attendee from outside the company.</li>
+            <li>If a call has a recording but no transcript, the bot can transcribe the recording itself.</li>
+          </ul>
+          <div class="example">
+            <span class="tag">Example from the demo</span>
+            <div class="tablewrap" style="border:0">
+              <table>
+                <thead><tr><th>Meeting</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Demo – Stone Logistics<br><span class="muted mono">Jaynher + bob@stonelogistics.com</span></td><td><span class="chip neutral">Analyzed</span></td></tr>
+                  <tr><td>Discovery call – Brightside Dental<br><span class="muted mono">Jaynher + ann.park@gmail.com</span></td><td><span class="chip neutral">Analyzed</span></td></tr>
+                  <tr><td>Sales team standup<br><span class="muted mono">Jaynher + Maria (both internal)</span></td><td><span class="chip skip">Skipped</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="num" aria-hidden="true">2</div>
+      <div class="stage-body">
+        <span class="when">Automatic · about 20 seconds per call</span>
+        <h2>AI reads the whole conversation</h2>
+        <div class="pair">
+          <ul class="points">
+            <li>Claude reads the full transcript and fills in the same fields for every call, so calls can be compared and counted.</li>
+            <li><b>Outcome</b> is one of: closed on call, verbal commit, follow-up, lost, no decision.</li>
+            <li><b>Objections</b> are sorted into pricing, timing, authority, need, competitor, trust or other, each with the prospect's exact words and the minute they said them.</li>
+            <li>The result is stored in the company's own database.</li>
+          </ul>
+          <div class="example">
+            <span class="tag">What the AI recorded · Stone Logistics</span>
+            <dl class="fields">
+              <dt>Prospect</dt><dd>Bob Stone, Stone Logistics</dd>
+              <dt>Outcome</dt><dd><span class="chip lost">Lost</span></dd>
+              <dt>Main objection</dt><dd>Pricing</dd>
+              <dt>Quote · 03:25</dt><dd class="quote">"That's way over our budget. We were thinking 3,000 at most."</dd>
+              <dt>Also noted</dt><dd>HubSpot integration is a must; the quote was 9,000 a year for 20 users.</dd>
+              <dt>Next step</dt><dd>None planned</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="num" aria-hidden="true">3</div>
+      <div class="stage-body">
+        <span class="when">Automatic · right after the analysis</span>
+        <h2>A call card appears in Slack</h2>
+        <div class="pair">
+          <ul class="points">
+            <li>Each analyzed call is posted to a calls channel with its summary, outcome, objections and next steps.</li>
+            <li>Every call gets a number (for example #2), used everywhere: in the report, in answers and in questions.</li>
+            <li>Replying in a card's thread asks the bot about that call. No need to say which one.</li>
+          </ul>
+          <div class="example">
+            <span class="tag">Call card in Slack</span>
+            <div class="msg">
+              <div class="avatar" aria-hidden="true">SI</div>
+              <div>
+                <div class="who">Sales Insights <small>bot</small></div>
+                <p><b>#2 · Jaynher → Bob Stone (Stone Logistics)</b> · <span class="chip lost">Lost</span></p>
+                <p class="muted">Bob needs delivery reporting and a HubSpot integration. He liked the dashboard, but 9,000 a year was well over his 3,000 budget, and a smaller package didn't change his mind.</p>
+                <p><b>Main objection:</b> pricing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="num" aria-hidden="true">4</div>
+      <div class="stage-body">
+        <span class="when">Automatic · every hour, and before each report</span>
+        <h2>Payments in Airtable decide which deals really closed</h2>
+        <div class="pair">
+          <div style="display:grid;gap:12px">
+            <p>The AI's opinion of a call is useful, but a deal only counts as <b>closed when a payment is found</b>. The bot compares each payment in Airtable with the prospects from calls in the 30 days before it.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Payment matches the call by…</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Same email (capitals, dots in Gmail and +tags ignored)</td><td><span class="chip paid">Closed automatically</span></td></tr>
+                  <tr><td>Same phone number from the booking invite</td><td><span class="chip paid">Closed automatically</span></td></tr>
+                  <tr><td>Same company and name, or name only</td><td><span class="chip review">Manager confirms</span></td></tr>
+                  <tr><td>Nothing matches</td><td><span class="chip skip">Not counted</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="example">
+            <span class="tag">Demo payments</span>
+            <div class="tablewrap" style="border:0">
+              <table>
+                <thead><tr><th>Airtable payment</th><th>Matched to</th></tr></thead>
+                <tbody>
+                  <tr><td>Ann Park<br><span class="mono muted">ANN.PARK@GMAIL.COM</span></td><td>#1 Ann Park<br><span class="chip paid">Paid</span></td></tr>
+                  <tr><td>Gina Roy<br><span class="mono muted">gina+billing@roypartners.com</span></td><td>#4 Gina Roy<br><span class="chip paid">Paid</span></td></tr>
+                  <tr><td>Cat Diaz<br><span class="mono muted">different email</span></td><td>#3 Cat Diaz?<br><span class="chip review">In review</span></td></tr>
+                  <tr><td>Hal Ito<br><span class="mono muted">no email on the call</span></td><td>#6 Hal Ito?<br><span class="chip review">In review</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Gina only said "my CFO has to approve" on the call, so the AI marked it a follow-up. Her payment proves the deal closed, and the report counts it.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="num" aria-hidden="true">5</div>
+      <div class="stage-body">
+        <span class="when">A manager · one click</span>
+        <h2>Uncertain matches go to a manager</h2>
+        <div class="pair">
+          <ul class="points">
+            <li>When only the name matches, the bot posts the call and the payment side by side in a review channel.</li>
+            <li><b>Confirm</b> counts the deal as closed. <b>Not this call</b> rejects it, and the bot never suggests that pair again.</li>
+            <li>The bot also flags calls the AI judged closed where no payment arrived within 7 days.</li>
+            <li>Only managers listed in the setup can press the buttons.</li>
+          </ul>
+          <div class="example">
+            <span class="tag">Review channel</span>
+            <div class="msg">
+              <div class="avatar" aria-hidden="true">SI</div>
+              <div style="display:grid;gap:8px">
+                <div class="who">Sales Insights <small>bot</small></div>
+                <p><b>Possible payment match, please confirm</b></p>
+                <p class="muted">#6 · Maria Cruz → Hal Ito (Ito Bakery) · Verbal commit<br>Payment: Hal Ito · 1,500.00 · matched by name</p>
+                <div class="btns"><span class="btn primary">Confirm</span><span class="btn">Not this call</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="num" aria-hidden="true">6</div>
+      <div class="stage-body">
+        <span class="when">Anyone on the team · any time</span>
+        <h2>Ask anything in plain English</h2>
+        <div class="pair">
+          <ul class="points">
+            <li>Message the bot directly, or @mention it in a channel. It replies in a thread and remembers the conversation for follow-up questions.</li>
+            <li>Counts and close rates come straight from the database, not from the AI's memory.</li>
+            <li>Every answer ends with <b>Sources</b>: the calls it used, with date, rep, prospect and recording link.</li>
+            <li>When the data doesn't contain the answer, the bot says so instead of guessing.</li>
+          </ul>
+          <div class="example">
+            <span class="tag">Question and answer</span>
+            <div class="msg">
+              <div class="avatar" aria-hidden="true">JZ</div>
+              <div><div class="who">Jaynher</div><p>Show me all calls where pricing was the main objection.</p></div>
+            </div>
+            <div class="msg">
+              <div class="avatar" aria-hidden="true">SI</div>
+              <div style="display:grid;gap:8px">
+                <div class="who">Sales Insights <small>bot</small></div>
+                <p><b>2 calls</b> had pricing as the main objection, and both were lost:</p>
+                <ul class="points">
+                  <li><b>Bob Stone</b> (Stone Logistics): the quote was 9,000 against a 3,000 budget.</li>
+                  <li><b>Finn Lee</b> (Lee Ventures): chose Competitor X at half the price.</li>
+                </ul>
+                <div class="sources">Sources<br>#2 · Dec 12 · Jaynher → Bob Stone · Lost<br>#5 · Dec 13 · Jaynher → Finn Lee · Lost</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="num" aria-hidden="true">7</div>
+      <div class="stage-body">
+        <span class="when">Automatic · every Saturday at 09:00</span>
+        <h2>The weekly report lands in Slack</h2>
+        <div class="pair">
+          <ul class="points">
+            <li>Per rep: total calls, closed deals and close rate for the past Saturday to Friday, with the change from the week before.</li>
+            <li>Closed means paid. Calls that can't be checked (no prospect email or phone) are left out of the close rate and listed for review.</li>
+            <li>A thread under the report lists every call with its number, outcome and payment status.</li>
+          </ul>
+          <div class="example">
+            <span class="tag">Report for Dec 12 – Dec 18 (demo data)</span>
+            <div class="tablewrap" style="border:0">
+              <table>
+                <thead><tr><th>Rep</th><th class="num-cell">Calls</th><th class="num-cell">Closed</th><th class="num-cell">Close rate</th></tr></thead>
+                <tbody>
+                  <tr><td>Jaynher De Zapanta</td><td class="num-cell">4</td><td class="num-cell">1</td><td class="num-cell">25%</td></tr>
+                  <tr><td>Maria Cruz</td><td class="num-cell">3</td><td class="num-cell">2</td><td class="num-cell">67%</td></tr>
+                </tbody>
+                <tfoot><tr><td>Team</td><td class="num-cell">7</td><td class="num-cell">3</td><td class="num-cell">43%</td></tr></tfoot>
+              </table>
+            </div>
+            <p class="note">After the manager confirmed Hal Ito's payment and rejected the Cat Diaz match.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="block" aria-labelledby="trust">
+    <h2 id="trust">Why the numbers can be trusted</h2>
+    <div class="cols">
+      <div><h3>Payments, not opinions</h3><p class="muted">A deal is closed only when Airtable shows a payment. The AI's view is kept alongside, so disagreements are visible.</p></div>
+      <div><h3>Every answer is traceable</h3><p class="muted">Answers cite the calls they are based on, and only calls the bot actually looked up can appear as sources.</p></div>
+      <div><h3>Access control</h3><p class="muted">Optionally, each rep sees only their own calls. Managers see everything and are the only ones who can confirm payments.</p></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="needs">
+    <h2 id="needs">What we connect for your team</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Service</th><th>Used for</th><th>What we need</th></tr></thead>
+        <tbody>
+          <tr><td>Google Workspace</td><td>Meet recordings, transcripts, calendar invites</td><td>Business Standard or higher; read-only access granted by your Google admin</td></tr>
+          <tr><td>Slack</td><td>Call cards, review buttons, questions, weekly report</td><td>Permission to install the bot in your workspace</td></tr>
+          <tr><td>Airtable</td><td>Payment records</td><td>A read-only token for the payments table</td></tr>
+          <tr><td>Claude (Anthropic)</td><td>Call analysis and answers</td><td>An API key; about 100 calls a month costs a few dollars</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Calls recorded in other tools (for example Zoom) can be imported from their transcripts. The example calls on this page were loaded that way for the demo.</p>
+  </section>
+
+  <footer>Examples on this page come from demo calls with made-up prospects.</footer>
+</div>
+</body>
+</html>

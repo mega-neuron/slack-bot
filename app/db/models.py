@@ -34,6 +34,7 @@ class CallStatus(StrEnum):
 class TranscriptSource(StrEnum):
     MEET = "meet"
     DEEPGRAM = "deepgram"
+    IMPORT = "import"  # transcript file loaded with `salesbot import-call`
 
 
 class Rep(Base):

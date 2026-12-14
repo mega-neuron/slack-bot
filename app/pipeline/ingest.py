@@ -94,11 +94,7 @@ def process_record(session: Session, meet: MeetClient, rep: Rep, record: Confere
                 return call.status
         if call.transcript is None:
             _fetch_transcript(meet, rep, record, call)
-        _analyze(call)
-        if call.analysis.is_sales_call:
-            call.status, call.status_reason = CallStatus.ANALYZED, None
-        else:
-            call.status, call.status_reason = CallStatus.SKIPPED, "analysis: not a sales conversation"
+        analyze_and_classify(call)
     except AwaitingArtifacts as waiting:
         call.status, call.status_reason = CallStatus.AWAITING_ARTIFACTS, str(waiting)
     except NoRecording as missing:
@@ -179,6 +175,15 @@ def _fetch_transcript(meet: MeetClient, rep: Rep, record: ConferenceRecord, call
         path = drive.download_file(rep.google_email, ready_recording.file_id, Path(tmp) / "recording.mp4")
         segments = deepgram.transcribe_file(path)
     _store_transcript(call, segments, TranscriptSource.DEEPGRAM)
+
+
+def analyze_and_classify(call: Call) -> None:
+    """Analyze a call that has a transcript and set its final status."""
+    _analyze(call)
+    if call.analysis.is_sales_call:
+        call.status, call.status_reason = CallStatus.ANALYZED, None
+    else:
+        call.status, call.status_reason = CallStatus.SKIPPED, "analysis: not a sales conversation"
 
 
 def _store_transcript(call: Call, segments: list[dict], source: TranscriptSource) -> None:

@@ -1,0 +1,13 @@
+title: Walk-in demo - Ito Bakery
+date: 2026-12-14 10:00
+duration: 12
+rep: Maria Cruz
+prospect: Hal Ito
+---
+[00:00] Maria: Hi Hal, thanks for jumping on from the link I sent over WhatsApp.
+[00:08] Hal Ito: No problem. I run a small bakery with two shops and I need simple stock tracking.
+[00:30] Maria: The starter plan covers two locations, with daily stock counts on a phone and low-stock alerts.
+[01:20] Hal Ito: That's all I need. How much?
+[01:25] Maria: 125 dollars a month, or 1,500 for the year.
+[01:35] Hal Ito: Fine, let's do the year. I'll pay by card tonight from the shop computer.
+[01:45] Maria: Perfect, I'll send the payment link to your WhatsApp.

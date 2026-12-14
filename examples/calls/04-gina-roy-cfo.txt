@@ -1,0 +1,13 @@
+title: Proposal review - Roy Partners
+date: 2026-12-13 11:00
+duration: 20
+rep: Maria Cruz
+prospect: Gina Roy <gina@roypartners.com>
+---
+[00:00] Maria: Gina, you've now seen the whole product. What do you think?
+[00:06] Gina Roy: I like it a lot. It fixes our invoicing mess and I want us to go ahead.
+[00:20] Maria: Wonderful. Shall I send the agreement?
+[00:25] Gina Roy: I like it, but my CFO has to approve anything over 3,000. I'll recommend it to him on Monday.
+[00:45] Maria: Would it help if I prepared a one-page summary of the savings for him?
+[00:52] Gina Roy: Yes please. On my side it's a yes, I just need his sign-off.
+[01:05] Maria: I'll send it today and check in with you Tuesday.

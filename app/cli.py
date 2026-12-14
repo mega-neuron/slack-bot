@@ -56,6 +56,38 @@ def poll(since_hours: int = typer.Option(None, help="Look back this many hours (
     typer.echo(run_poll(since_hours))
 
 
+@app.command("import-call")
+def import_call(
+    paths: list[Path] = typer.Argument(..., help="Call files (.txt) or folders of them; format in app/pipeline/import_call.py"),
+    cards: bool = typer.Option(True, help="Post a Slack card for each newly analyzed call"),
+) -> None:
+    """Import calls from transcript files instead of Google Meet, analyze them and store them."""
+    from app.db.session import session_scope
+    from app.jobs.tasks import post_call_cards
+    from app.pipeline.import_call import CallFileError, import_call_file
+
+    files = [f for p in paths for f in (sorted(p.glob("*.txt")) if p.is_dir() else [p])]
+    if not files:
+        raise typer.BadParameter("no .txt call files found")
+    failed = 0
+    for path in files:
+        try:
+            with session_scope() as session:
+                call, created = import_call_file(session, path)
+                session.flush()
+                note = "" if created else " (already imported)"
+                reason = f": {call.status_reason}" if call.status_reason else ""
+                typer.echo(f"#{call.id} {path.name}: {call.status}{reason}{note}")
+                failed += call.status == "failed"
+        except CallFileError as exc:
+            failed += 1
+            typer.echo(f"{path.name}: not imported: {exc}", err=True)
+    if cards:
+        typer.echo(f"Posted {post_call_cards()} call card(s) to Slack")
+    if failed:
+        raise typer.Exit(1)
+
+
 @app.command()
 def backfill(days: int = typer.Option(30, help="How many days back to ingest")) -> None:
     """Ingest historical calls. The Meet API only keeps conference records for about 30 days."""

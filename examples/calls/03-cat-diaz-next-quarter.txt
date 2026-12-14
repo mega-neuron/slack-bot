@@ -1,0 +1,13 @@
+title: Trial follow-up - Diaz Events
+date: 2026-12-13 09:30
+duration: 15
+rep: Maria Cruz
+prospect: Cat Diaz <cat.diaz@gmail.com>
+---
+[00:00] Maria: Hi Cat, how did the two-week trial go?
+[00:08] Cat Diaz: The team liked it, really. The scheduling board saved us a lot of back and forth.
+[00:25] Maria: Great to hear. Shall we get you set up on a plan?
+[00:32] Cat Diaz: Not right now. We're in the middle of moving to a new booking system until March, and nobody has time to learn another tool.
+[00:55] Cat Diaz: Let's revisit next quarter, when the migration is done.
+[01:05] Maria: Understood. Can I put a call in your calendar for early April?
+[01:12] Cat Diaz: Yes, April 3rd works. Send me an invite.

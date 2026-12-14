@@ -1,0 +1,11 @@
+title: Sales team standup
+date: 2026-12-14 09:00
+duration: 10
+rep: Jaynher De Zapanta
+attendee: Maria Cruz <maria@acmesales.com>
+---
+[00:00] Jaynher: Morning Maria, quick standup. What's on your plate today?
+[00:05] Maria: The Ito Bakery demo at ten, then follow-ups from Friday's calls.
+[00:15] Jaynher: Great. I'm chasing Stone Logistics once more and updating the CRM.
+[00:25] Maria: Can we move our one-on-one to Thursday?
+[00:30] Jaynher: Sure, Thursday at three.
